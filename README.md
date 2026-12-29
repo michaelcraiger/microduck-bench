@@ -1,12 +1,12 @@
-# Claude against reinforcement learning on a small walking robot
+# Claude vs reinforcement learning (PPO, SAC) for robot control in MuJoCo
 
-Claude writes a controller as code, watches three practice attempts, and rewrites it. PPO and SAC (with and without a learned world model) train on the same two tasks with the same sensors, controls and scorer. How much practice does each need?
+Can an LLM learn a robot skill with less practice than reinforcement learning? Here Claude writes a controller as code, watches three practice attempts, and rewrites it. PPO and SAC (with and without a learned world model) train on the same two tasks with the same sensors, controls and scorer. How much practice does each need?
 
 Everything here is **simulation only**. The robot is Pollen Robotics' Microduck, a 25 cm biped.
 
 | Find the ball and kick it | Backflip off an 80 cm platform |
 |---|---|
-| ![Claude's controller and PPO on the same start](docs/kick.gif) | ![Claude's backflip, real speed then 5x slower](docs/backflip.gif) |
+| ![Simulated Microduck biped robot kicking a ball: Claude's controller and PPO from the same start](docs/kick.gif) | ![Simulated Microduck robot landing a backflip with Claude's controller, real speed then 5x slower](docs/backflip.gif) |
 | Claude after 15 practice attempts, PPO after 10,717. Same start, 2.5x speed. | Claude after 21 practice attempts. Real speed, then 5x slower. |
 
 ## Results

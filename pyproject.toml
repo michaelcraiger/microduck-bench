@@ -3,6 +3,7 @@ name = "duckbench"
 version = "0.1.0"
 description = "Which way of building a robot controller needs the least practice?"
 requires-python = ">=3.12"
+keywords = ["reinforcement-learning", "robotics", "llm", "mujoco", "ppo", "sac", "benchmark"]
 dependencies = ["imageio-ffmpeg", "matplotlib", "mujoco", "numpy", "pillow", "torch"]
 
 [project.optional-dependencies]
