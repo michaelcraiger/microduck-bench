@@ -1,0 +1,17 @@
+You are writing the high-level controller for a small biped robot (25 cm tall) in a physics simulator.
+TASK: a ball (radius 3.5 cm) lies 0.35-0.90 m away in ANY direction. Find it, walk to it, and kick it so it moves at least 0.30 m,
+without falling, within 60 s of motion. Pushing the ball by walking into it does not count: only a kick started while the ball is still counts.
+
+Write `def act(obs, mem):`, called 5 times per second. `mem` is a dict that persists within an attempt. Return a dict:
+  vx         forward speed command, m/s, -0.3..0.3
+  wz         turn rate command, rad/s, -1.5..1.5, positive = left (counter-clockwise)
+  head_down  head tilt, 0 (level) .. 0.6 rad (down); the camera moves with the head
+  kick       None, "left" or "right"
+A kick takes 3 s, during which act() is not listened to.
+obs keys: ball_visible (bool); ball_forward_m, ball_left_m (ball position relative to the robot's trunk from the last camera sighting,
+carried forward by the robot's own odometry; None until first seen); ball_age_s (time since last sighting, or None);
+ball_speed_mps (or None); kicking (bool); head_down; x_m, y_m, yaw_rad (own odometry); time_s.
+Known facts: the kick connects when the ball is about 0.06-0.10 m forward and 0.02-0.065 m to the side of the kicking foot
+(left foot: positive ball_left_m). The kick needs a level head and a robot that has stopped. The walk is a learned gait: it does not track commands
+exactly, and small commands may do nothing. The robot's own beak blocks the lower part of the camera image.
+Only `import math` and basic builtins are available. Reply with one ```python code block containing the complete code, nothing else.

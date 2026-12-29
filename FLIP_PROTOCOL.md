@@ -1,6 +1,6 @@
 # Backflip off an 80 cm platform: Claude against the learners (rules fixed before the runs, 2026-12-28)
 
-Task, simulator and strict scorer: flip.py, unchanged. Unseen starts 20,000-20,029, used once per saved version after freezing.
+Task, simulator and strict scorer: duckbench/tasks/flip/sim.py, unchanged. Unseen starts 20,000-20,029, used once per saved version after freezing.
 Arms
 - **Claude Opus 5.6 writes code**: the existing 80 cm runs (2 runs, 8 versions each, 3 practice attempts per version). No new calls.
 - **PPO**, **SAC + world model** (one-step imagined data, as in the kick), **twin** (same SAC, imagination off).
@@ -27,13 +27,13 @@ Tuning log
 - FROZEN: model 1 update; PPO ent .01, lr .001; twin 4 updates (its best) AND twin 1 update (the model's setting without the model).
 - Scoring for the report: 90 unseen starts, 20,000-20,089 (the planned 30 plus 60 more, as scoring is quick), for every arm including Claude's saved versions.
   Also reported: "clean" landings, where nothing but the feet ever touches the mat.
-Final runs: seeds 1, 2, 3, runs/fr_{model,twin,twin1,ppo}{1,2,3}.
+Final runs: seeds 1, 2, 3, runs/flip/{sac-model,sac,sac-1-update,ppo}/{1,2,3} (called model, twin, twin1 and ppo here).
 - Final runs 1-3 scored (90 unseen starts, landed at 1,000 attempts): model 0/23/0, twin (4 updates) 20/28/57, twin (1 update) 20/29/0. PPO at ~11,000: 54/68/66.
   The tuning advantage of the model (seeds 102/103) did not repeat. Spread between seeds is as large as any gap between the SAC arms.
 - EXTENSION, decided AFTER seeing those scores, so declared as such: seeds 4, 5, 6 for all three SAC arms, same frozen settings and code.
   All six seeds are reported together; no further seeds will be added whatever they show.
 
-## Stress test of the finished versions (flipstress.py, 60 starts per run per change; 90 for random ducks)
+## Stress test of the finished versions (duckbench stress flip, 60 starts per run per change; 90 for random ducks)
 Landed, Claude (2 runs) / PPO (3 runs): as trained 89/64; 10% lighter 79/63; 10% heavier 92/64; 20% heavier 67/55; head 20% heavier 46/36; battery -0.5 V 91/61, -1 V 83/64;
 grip -30% 95/72, -50% 97/72; motors +10 ms 72/56, +20 ms 26/52; tilt sensor +5 deg 61/68, -5 deg 95/66; joint sensors +0.05 rad 96/66; start 2 cm further from the edge 12/68;
 platform -5 cm 92/74, +5 cm 49/56; random mix x1 72/66; random mix x2 43/58.

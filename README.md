@@ -49,7 +49,7 @@ More: [Claude and PPO, every run](docs/learning_curves.png), [all approaches](do
 
 ## Videos
 
-- [progress.mp4](docs/progress.mp4): the kick, every approach on the same start as practice grows. The success counts on screen predate a scoring fix, so use the tables above for numbers.
+- [progress.mp4](docs/progress.mp4): the kick, every approach on the same start as practice grows.
 - [flip_progress.mp4](docs/flip_progress.mp4): the same for the backflip.
 - [claude_vs_ppo.mp4](docs/claude_vs_ppo.mp4): final controllers side by side on the kick.
 - [claude_backflip.mp4](docs/claude_backflip.mp4): Claude's backflip on several unseen starts.
@@ -63,9 +63,30 @@ More: [Claude and PPO, every run](docs/learning_curves.png), [all approaches](do
 
 Rules, tuning logs, corrections and every run: [FLIP_PROTOCOL.md](FLIP_PROTOCOL.md) and [MBRL_PROTOCOL.md](MBRL_PROTOCOL.md).
 
+## How it fits together
+
+Everything is one package, `duckbench`. A **task** says what the robot senses, what it can do and how an attempt is scored. Everything else works on any task.
+
+```
+duckbench/
+  tasks/base.py     what a task must provide
+  tasks/kick/       find the ball and kick it: simulator and scorer, prompt, practice reward, stress test
+  tasks/flip/       the backflip: the same parts
+  write.py          Claude writes a controller, watches practice, rewrites it
+  learners/         PPO, SAC, and SAC with a learned world model
+  score.py          score saved versions on starts never used for practice
+  stress.py         try finished controllers on altered robots
+  plots.py film.py  the charts and videos in docs/
+  robot/            bridge from a kick controller to a Microduck's own software, and a stand-in duck to test it
+runs/<task>/<arm>/<run>/   every controller Claude wrote, logs and settings
+runs/<task>/scores.jsonl   every scored attempt
+```
+
+To add a task, subclass `Task` from `tasks/base.py` and list it in `tasks/__init__.py`.
+
 ## Running it
 
-The code expects its dependencies in sibling folders:
+The robot's own repos are expected in sibling folders, or wherever `$DUCKBENCH_DEPS` points:
 
 ```
 some-folder/
@@ -75,17 +96,23 @@ some-folder/
   policies/          Microduck's walking, standing and kicking policies (.onnx), not included
 ```
 
-Run it with `microduck_rl`'s Python environment. For the backflip, link the robot model first:
+Run it from this folder with `microduck_rl`'s Python environment:
 
 ```bash
-cd flip_model && ln -s ../../microduck_rl/src/mjlab_microduck/robot/microduck/* .
+python -m duckbench write kick 4                    # Claude writes and revises a controller; costs money
+python -m duckbench train flip sac-model 7          # train a learner; 7 is the run and its random seed
+python -m duckbench score kick                      # score every version that has no score yet
+python -m duckbench stress flip
+python -m duckbench plot                            # redraw every chart in docs/
+python -m duckbench film flip out.mp4 --files runs/flip/claude-opus-5-6/1/ep000021.py
+python -m pytest                                    # known-answer tests
 ```
 
-- `bench.py`, `evaluate.py`: the kick task and its scorer. `flip.py`: the backflip and its scorer.
-- `claude_arm.py`, `flip_claude.py`: the loops where Claude writes and revises code. They call the `claude` command and cost money.
-- `ppo.py`, `mbrl.py`, `fliprl.py`: the learners.
-- `runs/`: every score, plus each controller Claude wrote. Trained network weights are not included, so scripts that replay the learners need them retrained.
-- The charts redraw from `runs/` with only matplotlib and numpy, for example `python costplot.py`.
+Trained network weights are not included, so filming or stress-testing the learners means retraining them first.
+
+- **Replaying scores:** backflip and learner scores replay exactly. Claude's kick scores were recorded before the simulator's motor delay was seeded, so single attempts can differ. Rescoring with the seed gave the same 100% after 15 attempts, and 23% twice instead of 30% after 3.
+- **The robot bridge isn't ready for a real Microduck.** Ball sightings reach the controller about 0.15 s old, Claude's controller ignores any older than 0.1 s, and so against the stand-in duck it walked around without kicking. The bridge's safety stops do work.
+- **The original scripts** that produced these results are at the tag [`original-scripts`](https://github.com/michaelcraiger/microduck-bench/tree/original-scripts).
 
 ## Credits
 

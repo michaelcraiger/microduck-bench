@@ -1,5 +1,4 @@
 __pycache__/
+*.egg-info/
 *.pt
-*.out
-flip_model/*
-!flip_model/.gitkeep
+/flip_model/

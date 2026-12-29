@@ -36,7 +36,7 @@ Development log (seed 101 only, judged on training success; never on the 30 test
   .55/.64/.56 = .58; twin .12/.08/.32 = .18; twin with 1 update .15/.25/.06 = .16.
 - FROZEN 2026-12-28: 1-step imagination, 4 updates per step for both arms. By the rule, no third arm.
   Development total: 14 runs of 300 attempts, 8 with the model and 6 without, plus 4 short code tests.
-Final runs: seeds 1, 2, 3 for each arm, 1,000 attempts, runs/rl_model{1,2,3} and runs/rl_twin{1,2,3}.
+Final runs: seeds 1, 2, 3 for each arm, 1,000 attempts, runs/kick/sac-model/{1,2,3} and runs/kick/sac/{1,2,3} (called model and twin here).
 
 RESULTS (balls kicked of 30 unseen starts, seeds 1/2/3, rendered camera)
 attempts   model        twin        PPO
@@ -46,14 +46,14 @@ attempts   model        twin        PPO
 Same starts, simplified training camera, 1,000 attempts (added after seeing the results, to explain the drop from training):
            22/22/23     15/12/25    17/11/18
 
-Repeat scoring with seeded motor delays (2 more x 30 starts; pooled 90 trials per run, %, seeds 1/2/3; runs/rescore.json)
+Repeat scoring with seeded motor delays (2 more x 30 starts; pooled 90 trials per run, %, seeds 1/2/3; runs/kick/history/rescore.json)
 attempts   model        twin        PPO
 100        12/10/4      0/12/0      -
 300        19/43/37     2/27/2      14/19/2
 1,000      48/46/59     36/16/51    22/31/31     (PPO at ~11,000: 71/78/82; Claude at 15: 100/100/100)
 Correction: at 300 attempts the runs of model and twin overlap (19 < 27), unlike in the first scoring.
 
-## Correction: fresh action noise per start (kickrescore.py, 60 trials per version, versions from 100 attempts on)
+## Correction: fresh action noise per start (60 trials per version, versions from 100 attempts on)
 The scorer had replayed one action-noise sequence on every start for PPO and SAC. Corrected 3-run means: model 9/36/52% at 100/300/1,000; twin 3/11/38%;
-PPO 1/8/33%, 57% at 4,000, 71% at 8,000, 74% at ~11,000. Ranking unchanged. Old scores: runs/results.before_noise_fix.json.
-Stress test of the finished versions: kickstress.py, runs/kick_stress.json.
+PPO 1/8/33%, 57% at 4,000, 71% at 8,000, 74% at ~11,000. Ranking unchanged. Old scores: runs/kick/history/results.before_noise_fix.json.
+Stress test of the finished versions: duckbench stress kick, runs/kick/stress.json.
