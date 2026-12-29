@@ -36,4 +36,4 @@ B.set_yscale("log"); B.set_ylim(1e-5, 12); B.set_yticks([1e-5, 1e-4, 1e-3, 1e-2,
 B.set_title("Cost: tokens plus electricity", loc="left", fontsize=12.5)
 B.set_xscale("log"); B.set_xticks([1, 4, 11, 16, 101, 1001, 10001], ["0", "3", "10", "15", "100", "1,000", "10,000"]); B.minorticks_off(); B.set_xlim(.88, 34000); B.set_xlabel("Practice attempts so far (log scale)")
 fig.text(.012, .01, f"Line: mean of 3 runs; shading: lowest to highest run. Tokens at API list price; electricity from this Mac's own power reading at an assumed ${KWH:.2f} per kWh.\nNot included: hardware, tuning runs, and the work of building the learners and their rewards.", fontsize=8.5, color=MUTE)
-fig.tight_layout(rect=(0, .045, 1, 1)); fig.savefig(HERE / "success_and_cost.png")
+fig.tight_layout(rect=(0, .045, 1, 1)); fig.savefig(HERE / "docs/success_and_cost.png")

@@ -62,7 +62,7 @@ def plot():
     ax.set_ylim(-3, 103); ax.set_xlabel("Practice attempts so far (log scale)"); ax.set_ylabel("Kicks the ball, % of 30 unseen starts")
     ax.set_title("Find the ball and kick it: success against practice", loc="left", fontsize=12)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
-    ax.grid(axis="y", alpha=.25); ax.legend(frameon=False, loc="center", bbox_to_anchor=(.5, .62)); fig.tight_layout(); fig.savefig(HERE / "learning_curves.png")
+    ax.grid(axis="y", alpha=.25); ax.legend(frameon=False, loc="center", bbox_to_anchor=(.5, .62)); fig.tight_layout(); fig.savefig(HERE / "docs/learning_curves.png")
 
 
 def generations():
@@ -90,7 +90,7 @@ def generations():
     axs[0].set_ylabel("Balls kicked, out of 30 unseen starts")
     fig.supxlabel("Practice attempts so far", fontsize=10, y=.07)
     fig.text(.012, .012, "Blue: mean of 3 runs, while all 3 were still going.  Grey: each run.  x: run stopped early (time or cost limit).", fontsize=9, color="#555")
-    fig.tight_layout(rect=(0, .06, 1, 1)); fig.savefig(HERE / "opus_generations.png")
+    fig.tight_layout(rect=(0, .06, 1, 1)); fig.savefig(HERE / "docs/opus_generations.png")
 
 
 if __name__ == "__main__":

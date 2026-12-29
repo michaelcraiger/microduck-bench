@@ -6,7 +6,7 @@ Everything here is **simulation only**. The robot is Pollen Robotics' Microduck,
 
 | Find the ball and kick it | Backflip off an 80 cm platform |
 |---|---|
-| ![Claude's controller and PPO on the same start](kick.gif) | ![Claude's backflip, real speed then 5x slower](backflip.gif) |
+| ![Claude's controller and PPO on the same start](docs/kick.gif) | ![Claude's backflip, real speed then 5x slower](docs/backflip.gif) |
 | Claude after 15 practice attempts, PPO after 10,717. Same start, 2.5x speed. | Claude after 21 practice attempts. Real speed, then 5x slower. |
 
 ## Results
@@ -34,25 +34,25 @@ Cost is tokens at API list price plus electricity at an assumed $0.30 per kWh. I
 ## Learning curves
 
 **Kick: success and cost**
-![Kick: success and cost against practice](success_and_cost.png)
+![Kick: success and cost against practice](docs/success_and_cost.png)
 
 **Backflip: landings, clean landings and cost**
-![Backflip: landings, clean landings and cost against practice](flip_success_and_cost.png)
+![Backflip: landings, clean landings and cost against practice](docs/flip_success_and_cost.png)
 
 **Kick: every Opus version and PPO**
-![Kick: every Opus version and PPO](learning_curves_all.png)
+![Kick: every Opus version and PPO](docs/learning_curves_all.png)
 
 **Kick: does a world model help?**
-![Kick: SAC with and without a world model, and PPO](mbrl_curves.png)
+![Kick: SAC with and without a world model, and PPO](docs/mbrl_curves.png)
 
-More: [Claude and PPO, every run](learning_curves.png), [all approaches](all_approaches.png), [each Opus version](opus_generations.png), [kick quality](kick_metrics.png), [backflip stills](claude_backflip_stills.png).
+More: [Claude and PPO, every run](docs/learning_curves.png), [all approaches](docs/all_approaches.png), [each Opus version](docs/opus_generations.png), [kick quality](docs/kick_metrics.png), [backflip stills](docs/claude_backflip_stills.png).
 
 ## Videos
 
-- [progress.mp4](progress.mp4): the kick, every approach on the same start as practice grows. The success counts on screen predate a scoring fix, so use the tables above for numbers.
-- [flip_progress.mp4](flip_progress.mp4): the same for the backflip.
-- [claude_vs_ppo.mp4](claude_vs_ppo.mp4): final controllers side by side on the kick.
-- [claude_backflip.mp4](claude_backflip.mp4): Claude's backflip on several unseen starts.
+- [progress.mp4](docs/progress.mp4): the kick, every approach on the same start as practice grows. The success counts on screen predate a scoring fix, so use the tables above for numbers.
+- [flip_progress.mp4](docs/flip_progress.mp4): the same for the backflip.
+- [claude_vs_ppo.mp4](docs/claude_vs_ppo.mp4): final controllers side by side on the kick.
+- [claude_backflip.mp4](docs/claude_backflip.mp4): Claude's backflip on several unseen starts.
 
 ## Read this before quoting the numbers
 

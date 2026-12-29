@@ -45,4 +45,4 @@ if __name__ == "__main__":
     b = axs[2]; b.set_yscale("log"); b.set_ylim(1e-5, 12); b.set_yticks([1e-5, 1e-4, 1e-3, 1e-2, .1, 1, 10], ["$0.00001", "$0.0001", "$0.001", "$0.01", "$0.10", "$1", "$10"])
     b.set_xscale("log"); b.set_xticks([1, 4, 11, 22, 101, 1001, 10001], ["0", "3", "10", "21", "100", "1,000", "10,000"]); b.minorticks_off(); b.set_xlim(.88, 16000); b.set_xlabel("Practice attempts so far (log scale)")
     fig.text(.012, .008, f"Line: mean over runs; shading: lowest to highest run. Tokens at API list price; electricity from this Mac's power reading at an assumed ${KWH:.2f} per kWh.\nNot included: hardware, tuning runs, and the work of building the learners and their rewards.", fontsize=8.5, color=MUTE)
-    fig.tight_layout(rect=(0, .035, 1, 1)); fig.savefig(HERE / "flip_success_and_cost.png")
+    fig.tight_layout(rect=(0, .035, 1, 1)); fig.savefig(HERE / "docs/flip_success_and_cost.png")

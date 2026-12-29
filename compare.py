@@ -52,7 +52,7 @@ def curves():
     ax.set_xlabel("Practice attempts so far (log scale)"); ax.set_ylabel("Kicks the ball, % of 30 unseen starts")
     ax.set_title("Find the ball and kick it: every Opus version and PPO", loc="left", fontsize=12.5)
     fig.text(.012, .012, "Green 4.x, blue 5.x, darker = newer. Mean of 3 runs each.  * Runs cut off by time or cost limits: x is the last point all 3 reached\n(Opus 4.6 stops there); dashed is the 2 runs of 4.7 that finished.", fontsize=8.5, color=MUTE)
-    fig.tight_layout(rect=(0, .055, 1, 1)); fig.savefig(HERE / "learning_curves_all.png")
+    fig.tight_layout(rect=(0, .055, 1, 1)); fig.savefig(HERE / "docs/learning_curves_all.png")
 
 
 def metrics():
@@ -75,7 +75,7 @@ def metrics():
         ax.grid(axis="x", alpha=.25); clean(ax)
     axs[0].set_yticks(range(len(names)), [n + ("*" if early[n] else "") for n in names]); axs[0].invert_yaxis()
     fig.text(.012, .012, "Final version of each run. Filled: mean; hollow: each run. Practice: 15 attempts for Opus, about 11,000 for PPO.  * some runs stopped early (all 3 of 4.6, one of 4.7).", fontsize=8.5, color=MUTE)
-    fig.tight_layout(rect=(0, .045, 1, 1)); fig.savefig(HERE / "kick_metrics.png")
+    fig.tight_layout(rect=(0, .045, 1, 1)); fig.savefig(HERE / "docs/kick_metrics.png")
 
 
 curves(); metrics()
