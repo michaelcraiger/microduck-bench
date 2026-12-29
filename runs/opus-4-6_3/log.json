@@ -1,0 +1,35 @@
+[
+ {
+  "round": 0,
+  "seen": 0,
+  "practice": [
+   false,
+   false,
+   false
+  ],
+  "cost_usd": 0.11943999999999999,
+  "think_s": 27
+ },
+ {
+  "round": 1,
+  "seen": 3,
+  "practice": [
+   false,
+   false,
+   false
+  ],
+  "cost_usd": 1.17138,
+  "think_s": 704
+ },
+ {
+  "round": 2,
+  "seen": 6,
+  "practice": [
+   false,
+   false,
+   false
+  ],
+  "cost_usd": 0.256325,
+  "think_s": 34
+ }
+]

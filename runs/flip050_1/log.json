@@ -1,0 +1,604 @@
+[
+ {
+  "round": 0,
+  "res": [
+   {
+    "seed": 701000,
+    "airborne_inverted": false,
+    "left": false,
+    "touchdown_rot": null,
+    "first_touch": null,
+    "touched": [],
+    "max_rot": 0.0,
+    "peak_g": 7.8,
+    "side": 1.9,
+    "air_s": 0.0,
+    "air_rot": 0.0,
+    "end_rot": -75,
+    "standing_s": 0.0,
+    "success": false,
+    "clean": false
+   },
+   {
+    "seed": 701001,
+    "airborne_inverted": false,
+    "left": false,
+    "touchdown_rot": null,
+    "first_touch": null,
+    "touched": [],
+    "max_rot": 0.0,
+    "peak_g": 8.5,
+    "side": 1.2,
+    "air_s": 0.0,
+    "air_rot": 0.0,
+    "end_rot": -75,
+    "standing_s": 0.0,
+    "success": false,
+    "clean": false
+   },
+   {
+    "seed": 701002,
+    "airborne_inverted": false,
+    "left": false,
+    "touchdown_rot": null,
+    "first_touch": null,
+    "touched": [],
+    "max_rot": 0.0,
+    "peak_g": 9.2,
+    "side": 0.7,
+    "air_s": 0.0,
+    "air_rot": 0.0,
+    "end_rot": -75,
+    "standing_s": 0.0,
+    "success": false,
+    "clean": false
+   }
+  ],
+  "cost_usd": 0.19848580000000002,
+  "think_s": 77
+ },
+ {
+  "round": 1,
+  "res": [
+   {
+    "seed": 701003,
+    "airborne_inverted": false,
+    "left": true,
+    "touchdown_rot": 299,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw"
+    ],
+    "max_rot": 360.6,
+    "peak_g": 19.2,
+    "side": 30.1,
+    "air_s": 0.15,
+    "air_rot": 43,
+    "bad_inversion": true,
+    "end_rot": 359,
+    "standing_s": 2.17,
+    "success": false,
+    "clean": false
+   },
+   {
+    "seed": 701004,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 331,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "cable_guide",
+     "foot",
+     "hip_l",
+     "jaw",
+     "trunk_base",
+     "upper_leg_left",
+     "upper_leg_right"
+    ],
+    "max_rot": 361.0,
+    "peak_g": 18.7,
+    "side": 82.7,
+    "air_s": 0.12,
+    "air_rot": 60,
+    "bad_inversion": true,
+    "end_rot": 360,
+    "standing_s": 0.96,
+    "success": false,
+    "clean": false
+   },
+   {
+    "seed": 701005,
+    "airborne_inverted": false,
+    "left": true,
+    "touchdown_rot": 283,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw"
+    ],
+    "max_rot": 360.7,
+    "peak_g": 15.9,
+    "side": 22.4,
+    "air_s": 0.175,
+    "air_rot": 37,
+    "bad_inversion": true,
+    "end_rot": 359,
+    "standing_s": 1.39,
+    "success": false,
+    "clean": false
+   }
+  ],
+  "cost_usd": 0.3045058,
+  "think_s": 101
+ },
+ {
+  "round": 2,
+  "res": [
+   {
+    "seed": 701006,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 363,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw",
+     "upper_leg_left"
+    ],
+    "max_rot": 364.8,
+    "peak_g": 20.9,
+    "side": 30.7,
+    "air_s": 0.1,
+    "air_rot": 85,
+    "bad_inversion": true,
+    "end_rot": 360,
+    "standing_s": 2.36,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701007,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 412,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw",
+     "upper_leg_left"
+    ],
+    "max_rot": 721.1,
+    "peak_g": 17.5,
+    "side": 81.8,
+    "air_s": 0.18,
+    "air_rot": 258,
+    "end_rot": 720,
+    "standing_s": 1.99,
+    "success": false,
+    "clean": false
+   },
+   {
+    "seed": 701008,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 348,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw"
+    ],
+    "max_rot": 362.7,
+    "peak_g": 19.3,
+    "side": 18.5,
+    "air_s": 0.09,
+    "air_rot": 65,
+    "bad_inversion": true,
+    "end_rot": 360,
+    "standing_s": 2.47,
+    "success": true,
+    "clean": false
+   }
+  ],
+  "cost_usd": 0.3549658,
+  "think_s": 103
+ },
+ {
+  "round": 3,
+  "res": [
+   {
+    "seed": 701009,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 327,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot"
+    ],
+    "max_rot": 361.0,
+    "peak_g": 19.1,
+    "side": 21.6,
+    "air_s": 0.07,
+    "air_rot": 50,
+    "bad_inversion": true,
+    "end_rot": 361,
+    "standing_s": 2.85,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701010,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 342,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw"
+    ],
+    "max_rot": 362.6,
+    "peak_g": 20.3,
+    "side": 11.9,
+    "air_s": 0.175,
+    "air_rot": 196,
+    "end_rot": 362,
+    "standing_s": 2.36,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701011,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 348,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw",
+     "upper_leg_left",
+     "yaw2roll",
+     "yaw2roll_2"
+    ],
+    "max_rot": 363.3,
+    "peak_g": 18.7,
+    "side": 52.3,
+    "air_s": 0.075,
+    "air_rot": 67,
+    "end_rot": 359,
+    "standing_s": 2.29,
+    "success": true,
+    "clean": false
+   }
+  ],
+  "cost_usd": 0.35214580000000006,
+  "think_s": 95
+ },
+ {
+  "round": 4,
+  "res": [
+   {
+    "seed": 701012,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 371,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw",
+     "upper_leg_left"
+    ],
+    "max_rot": 371.6,
+    "peak_g": 19.0,
+    "side": 55.5,
+    "air_s": 0.1,
+    "air_rot": 109,
+    "bad_inversion": true,
+    "end_rot": 360,
+    "standing_s": 2.38,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701013,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 411,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw",
+     "upper_leg_left"
+    ],
+    "max_rot": 720.7,
+    "peak_g": 22.2,
+    "side": 82.3,
+    "air_s": 0.18,
+    "air_rot": 270,
+    "end_rot": 720,
+    "standing_s": 2.23,
+    "success": false,
+    "clean": false
+   },
+   {
+    "seed": 701014,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 389,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "foot"
+    ],
+    "max_rot": 398.5,
+    "peak_g": 17.6,
+    "side": 7.9,
+    "air_s": 0.175,
+    "air_rot": 245,
+    "end_rot": 360,
+    "standing_s": 2.98,
+    "success": true,
+    "clean": true
+   }
+  ],
+  "cost_usd": 0.37120580000000003,
+  "think_s": 89
+ },
+ {
+  "round": 5,
+  "res": [
+   {
+    "seed": 701015,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 326,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot"
+    ],
+    "max_rot": 360.6,
+    "peak_g": 19.2,
+    "side": 17.6,
+    "air_s": 0.185,
+    "air_rot": 201,
+    "end_rot": 359,
+    "standing_s": 2.81,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701016,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 324,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot"
+    ],
+    "max_rot": 361.7,
+    "peak_g": 23.4,
+    "side": 8.4,
+    "air_s": 0.16,
+    "air_rot": 165,
+    "bad_inversion": true,
+    "end_rot": 360,
+    "standing_s": 2.64,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701017,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 330,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot",
+     "jaw",
+     "upper_leg_left"
+    ],
+    "max_rot": 720.8,
+    "peak_g": 18.9,
+    "side": 74.5,
+    "air_s": 0.17,
+    "air_rot": 184,
+    "end_rot": 720,
+    "standing_s": 1.34,
+    "success": false,
+    "clean": false
+   }
+  ],
+  "cost_usd": 0.3615098,
+  "think_s": 68
+ },
+ {
+  "round": 6,
+  "res": [
+   {
+    "seed": 701018,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 339,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "foot"
+    ],
+    "max_rot": 364.2,
+    "peak_g": 20.0,
+    "side": 6.1,
+    "air_s": 0.155,
+    "air_rot": 171,
+    "bad_inversion": true,
+    "end_rot": 364,
+    "standing_s": 2.85,
+    "success": true,
+    "clean": true
+   },
+   {
+    "seed": 701019,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 335,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot"
+    ],
+    "max_rot": 360.5,
+    "peak_g": 19.6,
+    "side": 5.6,
+    "air_s": 0.185,
+    "air_rot": 203,
+    "end_rot": 360,
+    "standing_s": 2.76,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701020,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 333,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "foot",
+     "upper_leg_right"
+    ],
+    "max_rot": 361.1,
+    "peak_g": 20.2,
+    "side": 11.1,
+    "air_s": 0.09,
+    "air_rot": 69,
+    "bad_inversion": true,
+    "end_rot": 360,
+    "standing_s": 2.41,
+    "success": true,
+    "clean": false
+   }
+  ],
+  "cost_usd": 0.3507578,
+  "think_s": 48
+ },
+ {
+  "round": 7,
+  "res": [
+   {
+    "seed": 701021,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 327,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot"
+    ],
+    "max_rot": 361.3,
+    "peak_g": 22.6,
+    "side": 15.8,
+    "air_s": 0.16,
+    "air_rot": 162,
+    "bad_inversion": true,
+    "end_rot": 360,
+    "standing_s": 2.25,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701022,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 334,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot"
+    ],
+    "max_rot": 363.2,
+    "peak_g": 22.8,
+    "side": 9.1,
+    "air_s": 0.175,
+    "air_rot": 186,
+    "end_rot": 360,
+    "standing_s": 2.68,
+    "success": true,
+    "clean": false
+   },
+   {
+    "seed": 701023,
+    "airborne_inverted": true,
+    "left": true,
+    "touchdown_rot": 308,
+    "first_touch": [
+     "foot"
+    ],
+    "touched": [
+     "bottom_head_shell",
+     "foot"
+    ],
+    "max_rot": 362.9,
+    "peak_g": 21.3,
+    "side": 7.6,
+    "air_s": 0.205,
+    "air_rot": 202,
+    "end_rot": 360,
+    "standing_s": 2.74,
+    "success": true,
+    "clean": false
+   }
+  ],
+  "cost_usd": 0.4231458,
+  "think_s": 71
+ }
+]

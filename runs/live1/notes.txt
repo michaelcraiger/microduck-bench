@@ -1,0 +1,88 @@
+Attempt 1 (scorer: SUCCESS, 1 kicks, best 0.315 m):
+- **Scan:** look with yaw 0 and ±1.2, pitch 0.2–0.3. If nothing shows, turn about 97° (`wz` 1.5 for 2.5 s) and look again.
+- **Turning in place:** `wz` ±1.5 gives about 38°/s. 0.45–0.5 s turns 17–26°; 0.35 s does almost nothing.
+- **Walking:** `vx` 0.3 loses about 0.7 s to start-up.
+  - 0.9 s moved 0.07–0.11 m, 1.2 s 0.12 m, 1.6 s 0.14 m, 1.7 s 0.18 m and 2.5 s 0.30 m.
+  - With `wz` 0 it veers right about 11°/s; `wz` 0.2–0.3 holds the heading.
+- **Head:** keep pitch at 0–0.3 when walking. At 0.6 the robot barely moved.
+- **Bad estimates:** `ball_seen` is wrong when the ball is clipped by the beak or image edge (it read 0.5–2 m), and this corrupts `ball_remembered`. It also lags head moves, so call `duck_state` again after about 1 s.
+- **Close check (<0.2 m):** pitch 1.0, yaw ∓0.3 toward the ball's side shows it whole. Return the head to 0 before moving or kicking.
+- **Final approach:** stop with the ball about 0.21 m ahead and 0.055 m to the side. Then `vx` 0.3, `wz` 0.1 for 1.2 s put it at 0.094 / -0.040, and `kick_right` sent it about 1.4 m.
+- **Avoid:** turning in place with the ball under 0.10 m ahead; the feet nudge it. If nudged, wait for it to stop.
+- `duck_sequence` was not permitted; use single calls.
+
+Attempt 2 (scorer: SUCCESS, 1 kicks, best 0.307 m):
+- **Scan:** pitch 0.25 at yaw 0, then +1.2, found the ball 50° left at 0.57 m. The first reading was good to about 5°.
+- **Turning:** `wz` 1.5 for 1.1 s turned 31°.
+- **Walking with `vx` 0.3:**
+
+| `wz` | Time | Forward | Turn |
+|---|---|---|---|
+| 0.5 | 2.0 s | 0.21 m | +30° (too much) |
+| 0 | 1.2 s | 0.10 m | -16° |
+| 0.35 | 1.2 s | 0.11 m | +19° |
+| 0.1 | 0.5 s | 0.02–0.03 m, plus 0.03 m left | -12° |
+
+- **Choosing `wz`:** about 0.2 should go straight. Use 0 to curve right, 0.35 to curve left.
+- **Final approach:** from 0.23 / -0.02, `wz` 0.35 for 1.2 s gave 0.106 / -0.057, slightly too far. The 0.5 s step then gave 0.083 / -0.064 without touching the ball. `kick_right` from there moved it at least 0.37 m.
+- **Close check:** pitch 1.0–1.1, yaw -0.3 to -0.5 works. Trust it only when the whole ball is visible. Call `duck_state` again after about 1 s.
+- **False reading:** levelling the head with the ball close can give a bad `ball_seen` (0.35 / -0.24). Ignore it and keep the close-check value.
+- **Kick order:** close check, `duck_look` all zeros, one `duck_state`, then kick with `stage_ball` false.
+- **Time used:** 36 s sim time, 6 s of commanded walking and turning, so there is room for an extra correction step.
+
+Attempt 3 (scorer: SUCCESS, 1 kicks, best 0.3 m):
+- **Scan:** pitch 0.25, yaw 0 found the ball at once (0.53 / -0.32, bearing -31°).
+- **Turning:** `wz` -1.5 for 0.9 s turned -37°. `wz` 1.5 for 0.45 s turned +11° after settling. That safely moved a ball at 0.094 / 0.077 to about 0.11 / 0.05.
+- **Settling:** after a walk, yaw can swing another 10–18° for about 1.5 s. Call `duck_state` again before planning.
+- **Walking with `vx` 0.3:**
+
+| `wz` | Time | Forward | Turn |
+|---|---|---|---|
+| 0.2 | 2.1 s | 0.24 m | +9° |
+| 0.1 | 1.2 s | 0.11 m | -13° |
+| 0.2 | 1.1 s | 0.09 m | -4° |
+| 0.2 | 0.5 s | 0.015 m | +10° |
+| -0.1 | 0.5 s | 0.025 m | -12° |
+
+- **Fine steps:** the 0.5 s steps are good for final correction: `wz` 0.2 shifts the ball right, -0.1 shifts it left.
+- **Close check:** pitch 1.05, yaw +0.3 to +0.4 for a left-side ball, plus a head camera image to see whether it is clipped.
+- **Cross-check:** compute the ball's world position from one clean sighting, then derive its offset from `position_m` and yaw. This beats clipped readings.
+- **Kick:** `kick_left` from about 0.07–0.08 / 0.04–0.05 ended the episode as "kicked". Distance was not seen.
+- **After the kick:** the robot yaws about -32°, so the ball leaves view. The "top" camera returned only the head view.
+- **Time used:** 45 s sim, about 6.8 s of commanded motion.
+
+Attempt 4 (scorer: SUCCESS, 1 kicks, best 0.322 m):
+- **Scan:** nothing at pitch 0.25, yaw 0 and ±1.2, so the ball was behind. `wz` 1.5 for 3.2 s turned 121°; yaw +1.0 then showed it 61° left at 0.51 m.
+- **Turning:** `wz` 1.5 for 1.7 s gave about 69° after 1.3 s of settling. 0.45 s gave +13° to +20°.
+- **Walking with `vx` 0.3:**
+
+| `wz` | Time | Forward | Turn |
+|---|---|---|---|
+| 0.13 | 2.2 s | 0.22 m | -19° |
+| 0.17 | 1.5 s | 0.17 m | -6° |
+| 0.2 | 0.9 s | 0.07 m, plus 0.02–0.05 m right | about 0° |
+| 0 | 0.5 s | 0.02 m | -13° |
+
+- **Ball position shift:** its computed world position moved about 0.08 m during the 1.5 s walk (nudge or bad estimate). Recompute it from a settled close check after each walk.
+- **Close check:** pitch 1.05–1.1, yaw +0.1 (ball 0.16 m ahead) or +0.25 (under 0.1 m) shows the whole ball. The first reading was off by up to 0.02 m; call `duck_state` again after 1 s.
+- **Corrections:** from 0.081 / 0.070, a 0.45 s left turn gave 0.100 / 0.036. The 0.5 s step then gave about 0.07 / 0.06.
+- **Kick:** `kick_left` from about 0.075 / 0.06 ended as "kicked"; distance not seen.
+- **Time:** 67 s sim, about 10.5 s commanded motion. Passing 60 s sim did not end the episode.
+
+Attempt 5 (scorer: SUCCESS, 1 kicks, best 0.306 m):
+- **Scan:** nothing at pitch 0.25, yaw 0. Yaw +1.2 showed the ball 67° left at 0.77 m. The first bearing was good to about 2°.
+- **Turning:** `wz` 1.5 for 1.7 s gave +61° settled; 0.6 s gave about +31° (more than expected; 0.5 s is enough for 20°).
+- **Walking with `vx` 0.3:**
+
+| `wz` | Time | Forward | Turn |
+|---|---|---|---|
+| 0.2 | 3.0 s | 0.35 m | -8° |
+| 0.17 | 1.6 s | 0.19 m | -8° |
+| 0.15 | 1.2 s | 0.12 m | -5° |
+
+- **Plan that worked:** turn, walk 3 s, turn 0.6 s, walk 1.6 s to put the ball at 0.217 / 0.036, close check, walk 1.2 s to 0.086 / 0.036, then kick. No fine steps were needed.
+- **Close check:** pitch 1.0, yaw 0.15 at 0.22 m; pitch 1.05, yaw 0.35 at 0.09 m. The reading right after the look was wrong (0.103 / 0.062); 1.5 s later it was 0.086 / 0.036. The world-position cross-check gave 0.096 / 0.035.
+- **False reading:** with the head level and the ball under 0.25 m, `ball_seen` read 0.54 m. Ignore it.
+- **Kick:** `kick_left` from 0.085 / 0.036 sent the ball about 1.3 m.
+- **After the kick:** the robot yaws -34°. Call `duck_state` about 1.5 s later: the ball was visible and `episode_over` was set.
+- **Batching:** look level, drive and close look can go in one parallel batch.

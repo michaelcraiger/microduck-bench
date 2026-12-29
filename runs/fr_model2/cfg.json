@@ -1,0 +1,1 @@
+{"gamma": 0.99, "h_bal": 0.1, "utd": 1, "batch": 256, "tau": 0.005, "lr": 0.0003, "warm": 1500, "real": 0.5, "every": 250, "starts": 2000, "keep": 20, "ens": 5, "plr": 0.0003, "T": 128, "epochs": 8, "mb": 512, "ent": 0.003, "workers": 4, "arm": "model", "seed": 2}

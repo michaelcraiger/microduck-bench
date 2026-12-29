@@ -1,0 +1,1 @@
+{"utd": 4, "batch": 256, "gamma": 0.99, "tau": 0.005, "lr": 0.0003, "warm": 1500, "h_kick": 0.25, "real": 0.5, "horizon": 1, "every": 250, "starts": 2000, "keep": 20, "ens": 5, "seed": 2, "arm": "twin"}

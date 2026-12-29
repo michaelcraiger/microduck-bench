@@ -1,0 +1,87 @@
+[
+ {
+  "trial": 1,
+  "score": {
+   "seed": 600200,
+   "done": true,
+   "success": true,
+   "reason": "kicked",
+   "kicks": 1,
+   "move_s": 22.099999999999618,
+   "best_kick_m": 0.313,
+   "sim_s": 120.54
+  },
+  "calls": 0,
+  "turns": 96,
+  "cost_usd": 0.9676558000000001,
+  "claimed": "The left kick connected and sent the ball about 2.3 m from the robot, well past the 0.30 m target. The robot stayed upright, and the attempt ended with `episode_over: \"kicked\"` at 125 s of sim time. On the way in I walked into the ball several times and pushed it along, but it was still when the kick started.\n\nNOTES:\n- **Turning in place:** `wz` \u00b11.5 for 1.0 s turned about 41\u00b0, and 0.45\u20130.6 s turned 5\u201325\u00b0 (varies). Check yaw afterwards.\n- **Walking:** `vx` 0.3 moved about 4\u20135 cm in 0.65\u20130.7 s, 7\u20138 cm in 0.8 s, 8\u201311 cm in 0.9\u20131.0 s and 14 cm in 1.4 s. `vx` 0.15 for 1.3 s and 0.25 for 0.8 s move"
+ },
+ {
+  "trial": 2,
+  "score": {
+   "seed": 600201,
+   "done": true,
+   "success": true,
+   "reason": "kicked",
+   "kicks": 1,
+   "move_s": 5.139999999999978,
+   "best_kick_m": 0.314,
+   "sim_s": 32.18
+  },
+  "calls": 0,
+  "turns": 28,
+  "cost_usd": 0.25570560000000003,
+  "claimed": "The kick worked: one `kick_right`, and the attempt ended with `episode_over: \"kicked\"`. The ball was about 0.10 m ahead before the kick. The camera then put it about 1.36 m ahead and still rolling, well past the 0.30 m needed. The robot stayed upright, and the attempt took about 33 s of simulated time. That distance is a camera estimate, not the scorer's figure.\n\nNOTES:\n- **Result:** one `kick_right`, `stage_ball=false`. The ball was at 0.105 m forward, -0.043 m left in the camera reading (0.096, -0.038 by odometry). It ended about 1.36 m ahead.\n- **First sighting:** the ball was visible at 38"
+ },
+ {
+  "trial": 3,
+  "score": {
+   "seed": 600202,
+   "done": true,
+   "success": true,
+   "reason": "kicked",
+   "kicks": 1,
+   "move_s": 12.17999999999983,
+   "best_kick_m": 0.304,
+   "sim_s": 62.42
+  },
+  "calls": 0,
+  "turns": 56,
+  "cost_usd": 0.4520974,
+  "claimed": "The robot found the ball behind it, walked over and kicked it once with `kick_right`. By the camera estimate, the ball ended up about 1.9 m away and was still rolling. The robot stayed upright, and `episode_over` reads \"kicked\".\n\nNOTES:\n- **Result:** one `kick_right`, `stage_ball=false`, head level. The camera put the ball at 0.106 m forward, -0.048 m left. This matches attempt 2 (0.105, -0.043), so kick there and skip further nudging.\n- **Search:** looking at `head_yaw` \u00b11.2, `head_pitch` 0.2 showed nothing. The ball was about 120\u00b0 right, behind the robot. `wz` 1.5 for 3 s turned 117\u00b0 (settle"
+ },
+ {
+  "trial": 4,
+  "score": {
+   "seed": 600203,
+   "done": true,
+   "success": true,
+   "reason": "kicked",
+   "kicks": 1,
+   "move_s": 9.379999999999889,
+   "best_kick_m": 0.304,
+   "sim_s": 46.98
+  },
+  "calls": 0,
+  "turns": 36,
+  "cost_usd": 0.3135158,
+  "claimed": "One `kick_right` connected. The camera now puts the ball about 2.2 m ahead, up from 0.10 m before the kick. The robot stayed upright, and the episode ended as \"kicked\" at about 50 s of sim time.\n\nNOTES:\n- **Result:** one `kick_right`, `stage_ball=false`, head level for 0.6 s first. The camera put the ball at 0.103 m forward, -0.045 m left. This spot has now worked three times (0.103\u20130.106, -0.043 to -0.048).\n- **Search:** looks at `head_yaw` \u00b11.2 were empty, so the ball was behind. `wz` 1.5 for 3.6 s turned 149\u00b0 and showed it at 0.565, 0.268 (forward, left). The first range read 1.5 m, which w"
+ },
+ {
+  "trial": 5,
+  "score": {
+   "seed": 600204,
+   "done": true,
+   "success": true,
+   "reason": "kicked",
+   "kicks": 1,
+   "move_s": 14.659999999999776,
+   "best_kick_m": 0.312,
+   "sim_s": 75.2
+  },
+  "calls": 0,
+  "turns": 50,
+  "cost_usd": 0.44458699999999995,
+  "claimed": "The robot found the ball, walked to it and fired one `kick_left` without falling. The attempt ended with `episode_over: \"kicked\"`. The ball was out of camera view afterwards, so I did not measure how far it rolled, and the 0.30 m is unconfirmed.\n\nNOTES:\n- **Result:** one `kick_left`, `stage_ball=false`, head level 0.6 s. The camera put the ball at 0.097 m forward, 0.060 m left (odometry about 0.08, 0.05). `episode_over` read \"kicked\"; distance unseen. It took 78 s of sim time.\n- **Search:** looks at `head_yaw` \u00b11.2 were empty. `wz` 1.5 for 3.6 s turned 141\u00b0, still empty ahead. `head_yaw` 0.9 t"
+ }
+]

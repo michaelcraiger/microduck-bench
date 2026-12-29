@@ -1,0 +1,68 @@
+[
+ {
+  "round": 0,
+  "seen": 0,
+  "practice": [
+   false,
+   false,
+   false
+  ],
+  "cost_usd": 0.4660095000000001,
+  "think_s": 231
+ },
+ {
+  "round": 1,
+  "seen": 3,
+  "practice": [
+   false,
+   false,
+   false
+  ],
+  "cost_usd": 0.7533394999999998,
+  "think_s": 342
+ },
+ {
+  "round": 2,
+  "seen": 6,
+  "practice": [
+   false,
+   false,
+   false
+  ],
+  "cost_usd": 1.0129795,
+  "think_s": 413
+ },
+ {
+  "round": 3,
+  "seen": 9,
+  "practice": [
+   true,
+   false,
+   false
+  ],
+  "cost_usd": 1.2409344999999998,
+  "think_s": 488
+ },
+ {
+  "round": 4,
+  "seen": 12,
+  "practice": [
+   true,
+   true,
+   true
+  ],
+  "cost_usd": 1.7317735,
+  "think_s": 837
+ },
+ {
+  "round": 5,
+  "seen": 15,
+  "practice": [
+   true,
+   true,
+   false
+  ],
+  "cost_usd": 1.3819045,
+  "think_s": 495
+ }
+]

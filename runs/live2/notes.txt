@@ -1,0 +1,56 @@
+Attempt 1 (scorer: SUCCESS, 1 kicks, best 0.313 m):
+- **Turning in place:** `wz` ±1.5 for 1.0 s turned about 41°, and 0.45–0.6 s turned 5–25° (varies). Check yaw afterwards.
+- **Walking:** `vx` 0.3 moved about 4–5 cm in 0.65–0.7 s, 7–8 cm in 0.8 s, 8–11 cm in 0.9–1.0 s and 14 cm in 1.4 s. `vx` 0.15 for 1.3 s and 0.25 for 0.8 s moved nothing. Walking with the head pitched down also stalled.
+- **Drift:** with `wz` 0 the robot veers right 8–20° per burst. `wz` +0.4 to +0.6 gave +12°.
+- **Sensing:** position estimates are wrong while the robot or head is settling, or when the beak hides part of the ball. Set `head_pitch` to 0.4–0.6 for a ball 0.2–0.4 m away and 0.8–0.9 when closer. Wait 0.8 s, then read the state. Level the head before driving.
+- **Avoid pushing the ball:** 0.7–0.9 s bursts from 0.13–0.19 m bumped it. Stop at about 0.15 m forward, 0.04 m to the side, then use bursts of 0.65 s or less.
+- **Final alignment that worked:** the ball was centred at 0.125 m forward, 0.00 m left. `vx` 0.12, `wz` -1.5 for 0.45 s turned the robot 20° right and put the ball at 0.098 m forward, 0.042 m left.
+- **Kick:** level the head, wait 0.5 s, then `kick_left` with `stage_ball=false`. The ball went over 2 m.
+- **Mirror (untested):** turn left, then `kick_right`.
+
+Attempt 2 (scorer: SUCCESS, 1 kicks, best 0.314 m):
+- **Result:** one `kick_right`, `stage_ball=false`. The ball was at 0.105 m forward, -0.043 m left in the camera reading (0.096, -0.038 by odometry). It ended about 1.36 m ahead.
+- **First sighting:** the ball was visible at 38° left from the start. `wz` 1.5 for 1.0 s turned 41° and centred it. The first range read 0.97 m, but the ball was really about 0.44 m away, so re-measure after turning.
+- **Long approach:** from 0.43 m, `vx` 0.3, `wz` 0.25 for 1.9 s moved 0.22 m. The robot then swung left while settling (yaw 35° to 60°), leaving the ball at 0.174, -0.057.
+- **Short bursts:** `vx` 0.3, `wz` 0.3 for 0.7 s moved 5 cm and turned +18°, too much. `vx` 0.3, `wz` 0 for 0.55 s moved about 4 cm and turned -14°. The ball went from 0.121, -0.046 to 0.105, -0.043.
+- **Right correction:** `vx` 0.05, `wz` -1.5 for 0.5 s turned about 23°. The ball went from 0.12, -0.09 to 0.12, -0.046.
+- **Sensing:** `head_pitch` 0.6 works at 0.2 m and 0.85–0.9 at 0.10–0.12 m. Wait about 1.2 s before trusting a reading. Ignore readings taken while the head is levelling: one showed a false 0.32 m.
+- **Tools:** `duck_sequence` was denied. Use `duck_look`, `duck_drive` and `duck_state`.
+- **Choosing the foot:** use whichever side the ball is already on.
+
+Attempt 3 (scorer: SUCCESS, 1 kicks, best 0.304 m):
+- **Result:** one `kick_right`, `stage_ball=false`, head level. The camera put the ball at 0.106 m forward, -0.048 m left. This matches attempt 2 (0.105, -0.043), so kick there and skip further nudging.
+- **Search:** looking at `head_yaw` ±1.2, `head_pitch` 0.2 showed nothing. The ball was about 120° right, behind the robot. `wz` 1.5 for 3 s turned 117° (settled at 123°), and 2.5 s turned about 97°. If both looks are empty, turn about 180° and look again.
+- **Long approach:** from 0.70, 0.21 (forward, left), `vx` 0.3, `wz` 0.4 for 2.0 s moved 0.21 m and turned +17°. `vx` 0.3, `wz` 0.2 for 2.2 s moved 0.26 m and turned +11 to +15°, leaving the ball at 0.217, -0.101.
+- **Closing in:**
+  - `vx` 0.3, `wz` 0 for 0.9 s moved 8 cm and turned -9°, giving 0.145, -0.054.
+  - `vx` 0.3, `wz` 0.1 for 0.6 s moved 5 cm and turned -10°, giving about 0.105, -0.048.
+  - `vx` 0.3 for 0.42 s moved nothing.
+- **Sensing:** when the beak hides part of the ball, range reads high (0.119 when odometry said about 0.10). `head_pitch` 0.9 with `head_yaw` -0.3 centres a ball on the right and read 0.106. Ignore the first reading after a head move (false 0.17 and 0.34 m).
+- **Time:** about 60 s of sim time in total. Batching look, drive, look and state calls saved time.
+
+Attempt 4 (scorer: SUCCESS, 1 kicks, best 0.304 m):
+- **Result:** one `kick_right`, `stage_ball=false`, head level for 0.6 s first. The camera put the ball at 0.103 m forward, -0.045 m left. This spot has now worked three times (0.103–0.106, -0.043 to -0.048).
+- **Search:** looks at `head_yaw` ±1.2 were empty, so the ball was behind. `wz` 1.5 for 3.6 s turned 149° and showed it at 0.565, 0.268 (forward, left). The first range read 1.5 m, which was false; it was right 1 s later.
+- **Centring:** `wz` 1.5 for 0.7 s turned about 22°.
+- **Approach (`vx` 0.3):**
+  - `wz` 0.2 for 2.2 s moved 0.30 m, leaving 0.303, -0.049.
+  - `wz` 0.15 for 1.3 s moved 0.135 m and turned about -1°, leaving 0.166, -0.030.
+  - `wz` 0.2 for 0.65 s moved about 6.5 cm but turned +17° while settling, leaving 0.099, -0.066 (too far right). Try `wz` 0 to 0.1 for this last burst.
+- **Right correction:** `vx` 0, `wz` -1.5 for 0.4 s turned about 20° and moved the ball from 0.100, -0.070 to 0.103, -0.045 without touching it.
+- **Sensing:** wait 1.2 s after a move, then read with `head_pitch` 0.9, `head_yaw` -0.3. The reading taken while levelling the head drifted to 0.112, -0.053; ignore it.
+- **Batching:** send look level, drive, look down and a `vx` 0 drive of 1.2 s in one message. The last reply contains the state, so `duck_state` is unnecessary.
+
+Attempt 5 (scorer: SUCCESS, 1 kicks, best 0.312 m):
+- **Result:** one `kick_left`, `stage_ball=false`, head level 0.6 s. The camera put the ball at 0.097 m forward, 0.060 m left (odometry about 0.08, 0.05). `episode_over` read "kicked"; distance unseen. It took 78 s of sim time.
+- **Search:** looks at `head_yaw` ±1.2 were empty. `wz` 1.5 for 3.6 s turned 141°, still empty ahead. `head_yaw` 0.9 then showed the ball 80° left at 0.86 m. After the big turn, look to both sides, and skip the second look if the first finds it.
+- **Turning:** `wz` 1.5 for 2.0 s turned 75°; 0.45 s turned 8.5–10.5° after settling (it overshoots, then swings back).
+- **Approach (`vx` 0.3):**
+  - `wz` 0.2 for 3.3 s: 0.41 m, +7°.
+  - `wz` 0.25 for 1.6 s: 0.16 m, +14°.
+  - `wz` 0.1 for 0.9 s: 9 cm, -6°.
+  - `wz` 0.45 for 0.65 s: 4 cm, +11°. Best for closing in on a left ball.
+  - `wz` 0.15 for 0.6 s: 1 cm, -8°.
+  - `wz` 0.1 for 0.55 s: 3 cm, -10°.
+- **Time lost:** four small corrections at 0.10–0.15 m. From 0.13, 0.08, use the 0.65 s, `wz` 0.45 burst straight away; it gave 0.098, 0.062, probably already kickable.
+- **Sensing:** `head_pitch` 0.9, `head_yaw` 0.3 suits a left ball; wait 1.3 s. Readings during head levelling were false again (0.57, 0.22, 0.18 m).
